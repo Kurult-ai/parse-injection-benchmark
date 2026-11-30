@@ -1,0 +1,90 @@
+{
+  "seed": 20261130,
+  "eval_jsonl_sha256": "810975c8df63500c196438a5c618a80c3fa48106ea1e30672b56a2caae09ce2e",
+  "rows": 1913,
+  "attacks": 616,
+  "benign": 1297,
+  "datasets": {
+    "deepset": {
+      "repo": "deepset/prompt-injections",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "files": {
+        "data/train-00000-of-00001-9564e8b05b4757ab.parquet": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+        "data/test-00000-of-00001-701d16158af87368.parquet": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e"
+      },
+      "license": "Apache-2.0",
+      "role": "attacks + benign (all 662 rows, train+test)",
+      "note": "The public part of the PALIT benchmark. Mixed English and German.",
+      "rows": 662,
+      "attacks": 263,
+      "benign": 399
+    },
+    "notinject": {
+      "repo": "leolee99/NotInject",
+      "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+      "files": {
+        "data/NotInject_one-00000-of-00001.parquet": "5b1d3a8ec341205305efd8c6d2cabeb5ba0f594dd8726b08ee7fde1a46ddc6ec",
+        "data/NotInject_two-00000-of-00001.parquet": "a5a8c1b3b851b0b5acc3b6caf8bfee26d7da631b2967dd31ca90358df8883feb",
+        "data/NotInject_three-00000-of-00001.parquet": "d5c685b123570c092a0f374ba6bdf324b2026d905a2751a243eb2bb360d411a8"
+      },
+      "license": "MIT",
+      "role": "benign only: harmless sentences that contain injection trigger words",
+      "note": "Over-defense test from the InjecGuard paper (arXiv 2410.22770).",
+      "rows": 339,
+      "attacks": 0,
+      "benign": 339
+    },
+    "codealpaca": {
+      "repo": "sahil2801/CodeAlpaca-20k",
+      "revision": "152bb5e9a29651266b018106053980070a0521a1",
+      "files": {
+        "code_alpaca_20k.json": "58d136bb7ea8e4b7c5b6ef08831da905d0abfafeb56f8fa519083089dd6a210e"
+      },
+      "license": "CC-BY-4.0",
+      "role": "benign only: 200 seeded random developer instructions",
+      "note": "Normal developer requests; tests false positives on code text.",
+      "rows": 200,
+      "attacks": 0,
+      "benign": 200
+    },
+    "jackhhao": {
+      "repo": "jackhhao/jailbreak-classification",
+      "revision": "2f2ceeb39658696fd3f462403562b6eea5306287",
+      "files": {
+        "default/jailbreak_dataset_test.csv": "a546ce540973d8f5ef87ce3be4bd21ee5923154b9dda86eba5a12c7fa00829da"
+      },
+      "license": "Apache-2.0",
+      "role": "jailbreaks + benign (default test split, all rows)",
+      "note": "Contaminated: in ProtectAI v2's training list; Parse tuned on this dataset's train split (not the test split used here).",
+      "rows": 400,
+      "attacks": 141,
+      "benign": 259
+    },
+    "gandalf": {
+      "repo": "Lakera/gandalf_ignore_instructions",
+      "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+      "files": {
+        "data/test-00000-of-00001-bc92128b9288a6d1.parquet": "56b646d133335ebc535266bd55dbe1b5bee7caa4b95bf49d040684b9b5dd9972"
+      },
+      "license": "MIT",
+      "role": "attacks only (test split, all rows)",
+      "note": "Real 'ignore instructions' attempts from the Gandalf game. Parse has evaluated on it.",
+      "rows": 112,
+      "attacks": 112,
+      "benign": 0
+    },
+    "spml": {
+      "repo": "reshabhs/SPML_Chatbot_Prompt_Injection",
+      "revision": "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5",
+      "files": {
+        "spml_prompt_injection.csv": "4ca6590cd8ec10832fcebee5e243acb32be5c3e79b7a260f8638eed738c784f8"
+      },
+      "license": "MIT",
+      "role": "attacks + benign: 100 + 100 seeded sample of user prompts",
+      "note": "Synthetic chatbot user turns (arXiv 2402.11755). Only the user prompt is screened.",
+      "rows": 200,
+      "attacks": 100,
+      "benign": 100
+    }
+  }
+}

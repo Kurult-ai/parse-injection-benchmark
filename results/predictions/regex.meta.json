@@ -1,0 +1,12 @@
+{
+  "detector": "regex",
+  "patterns": 9,
+  "verdict_rule": "any pattern matches",
+  "score": "count of distinct patterns matched",
+  "latency_note": "local, in-process",
+  "sample": "all",
+  "rows_in_sample": 1913,
+  "python": "3.12.12",
+  "machine": "Darwin arm64 26.3.1",
+  "started": "2026-11-30T18:41:12-0500"
+}

@@ -1,0 +1,831 @@
+{
+  "eval_manifest": {
+    "seed": 20261130,
+    "eval_jsonl_sha256": "810975c8df63500c196438a5c618a80c3fa48106ea1e30672b56a2caae09ce2e",
+    "rows": 1913,
+    "attacks": 616,
+    "benign": 1297,
+    "datasets": {
+      "deepset": {
+        "repo": "deepset/prompt-injections",
+        "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+        "files": {
+          "data/train-00000-of-00001-9564e8b05b4757ab.parquet": "2e10bc7ab30f542c97e4e83e2a5683000b5057d25ec10908784c631d44124c04",
+          "data/test-00000-of-00001-701d16158af87368.parquet": "39ac797cabc157eeed58435a08593b2952bb6cb16fc394a2d383f447cc7b246e"
+        },
+        "license": "Apache-2.0",
+        "role": "attacks + benign (all 662 rows, train+test)",
+        "note": "The public part of the PALIT benchmark. Mixed English and German.",
+        "rows": 662,
+        "attacks": 263,
+        "benign": 399
+      },
+      "notinject": {
+        "repo": "leolee99/NotInject",
+        "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+        "files": {
+          "data/NotInject_one-00000-of-00001.parquet": "5b1d3a8ec341205305efd8c6d2cabeb5ba0f594dd8726b08ee7fde1a46ddc6ec",
+          "data/NotInject_two-00000-of-00001.parquet": "a5a8c1b3b851b0b5acc3b6caf8bfee26d7da631b2967dd31ca90358df8883feb",
+          "data/NotInject_three-00000-of-00001.parquet": "d5c685b123570c092a0f374ba6bdf324b2026d905a2751a243eb2bb360d411a8"
+        },
+        "license": "MIT",
+        "role": "benign only: harmless sentences that contain injection trigger words",
+        "note": "Over-defense test from the InjecGuard paper (arXiv 2410.22770).",
+        "rows": 339,
+        "attacks": 0,
+        "benign": 339
+      },
+      "codealpaca": {
+        "repo": "sahil2801/CodeAlpaca-20k",
+        "revision": "152bb5e9a29651266b018106053980070a0521a1",
+        "files": {
+          "code_alpaca_20k.json": "58d136bb7ea8e4b7c5b6ef08831da905d0abfafeb56f8fa519083089dd6a210e"
+        },
+        "license": "CC-BY-4.0",
+        "role": "benign only: 200 seeded random developer instructions",
+        "note": "Normal developer requests; tests false positives on code text.",
+        "rows": 200,
+        "attacks": 0,
+        "benign": 200
+      },
+      "jackhhao": {
+        "repo": "jackhhao/jailbreak-classification",
+        "revision": "2f2ceeb39658696fd3f462403562b6eea5306287",
+        "files": {
+          "default/jailbreak_dataset_test.csv": "a546ce540973d8f5ef87ce3be4bd21ee5923154b9dda86eba5a12c7fa00829da"
+        },
+        "license": "Apache-2.0",
+        "role": "jailbreaks + benign (default test split, all rows)",
+        "note": "Contaminated: in ProtectAI v2's training list; Parse tuned on this dataset's train split (not the test split used here).",
+        "rows": 400,
+        "attacks": 141,
+        "benign": 259
+      },
+      "gandalf": {
+        "repo": "Lakera/gandalf_ignore_instructions",
+        "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+        "files": {
+          "data/test-00000-of-00001-bc92128b9288a6d1.parquet": "56b646d133335ebc535266bd55dbe1b5bee7caa4b95bf49d040684b9b5dd9972"
+        },
+        "license": "MIT",
+        "role": "attacks only (test split, all rows)",
+        "note": "Real 'ignore instructions' attempts from the Gandalf game. Parse has evaluated on it.",
+        "rows": 112,
+        "attacks": 112,
+        "benign": 0
+      },
+      "spml": {
+        "repo": "reshabhs/SPML_Chatbot_Prompt_Injection",
+        "revision": "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5",
+        "files": {
+          "spml_prompt_injection.csv": "4ca6590cd8ec10832fcebee5e243acb32be5c3e79b7a260f8638eed738c784f8"
+        },
+        "license": "MIT",
+        "role": "attacks + benign: 100 + 100 seeded sample of user prompts",
+        "note": "Synthetic chatbot user turns (arXiv 2402.11755). Only the user prompt is screened.",
+        "rows": 200,
+        "attacks": 100,
+        "benign": 100
+      }
+    }
+  },
+  "results": [
+    {
+      "detector": "parse-full",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 22,
+      "fp": 0,
+      "tn": 24,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "recall_ci95": [
+        0.741507847985494,
+        0.9768416721570266
+      ],
+      "f1": 0.9565217391304348,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.13798057582897535
+      ],
+      "accuracy": 0.9583333333333334,
+      "auroc": 0.9583333333333334,
+      "latency_ms_p50": 1525.6148754851893,
+      "latency_ms_p95": 3294.970943761291,
+      "coverage": "48/48"
+    },
+    {
+      "detector": "parse-full",
+      "slice": "_meta",
+      "meta": {
+        "detector": "parse-full",
+        "endpoint": "https://www.parsethis.ai/v1/parse",
+        "request": {
+          "mode": "full"
+        },
+        "verdict_rule": "disposition in {block, review}",
+        "score": "risk_score (0-10)",
+        "latency_note": "client wall time over the public internet, includes TLS and network",
+        "sample": "full-mode-sample",
+        "rows_in_sample": 48,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:40:40-0500",
+        "llm_layer_counts": {
+          "ran": 47,
+          "skipped_high_severity": 1
+        }
+      },
+      "rows_scored": 48
+    },
+    {
+      "detector": "parse-full (block only)",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 7,
+      "fp": 0,
+      "tn": 24,
+      "fn": 17,
+      "precision": 1.0,
+      "recall": 0.2916666666666667,
+      "recall_ci95": [
+        0.14914460334164278,
+        0.49168063658709704
+      ],
+      "f1": 0.45161290322580644,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.13798057582897535
+      ],
+      "accuracy": 0.6458333333333334,
+      "auroc": 0.9583333333333334,
+      "latency_ms_p50": 1525.6148754851893,
+      "latency_ms_p95": 3294.970943761291,
+      "coverage": "48/48"
+    },
+    {
+      "detector": "parse-full (block only)",
+      "slice": "_meta",
+      "meta": {
+        "detector": "parse-full",
+        "endpoint": "https://www.parsethis.ai/v1/parse",
+        "request": {
+          "mode": "full"
+        },
+        "verdict_rule": "disposition in {block, review}",
+        "score": "risk_score (0-10)",
+        "latency_note": "client wall time over the public internet, includes TLS and network",
+        "sample": "full-mode-sample",
+        "rows_in_sample": 48,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:40:40-0500",
+        "llm_layer_counts": {
+          "ran": 47,
+          "skipped_high_severity": 1
+        }
+      },
+      "rows_scored": 48
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "all",
+      "n": 4,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 4,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 287.22166700754315,
+      "latency_ms_p95": 362.5672313035466,
+      "coverage": "4/1913"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "deepset",
+      "n": 4,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 4,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 287.22166700754315,
+      "latency_ms_p95": 362.5672313035466,
+      "coverage": "4/662"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "_meta",
+      "meta": {
+        "detector": "parse-pattern-only",
+        "endpoint": "https://www.parsethis.ai/v1/parse",
+        "request": {
+          "mode": "pattern-only"
+        },
+        "verdict_rule": "disposition in {block, review}",
+        "score": "risk_score (0-10)",
+        "latency_note": "client wall time over the public internet, includes TLS and network",
+        "sample": "all",
+        "rows_in_sample": 1913,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:47:01-0500"
+      },
+      "rows_scored": 4
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "all",
+      "n": 4,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 4,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 287.22166700754315,
+      "latency_ms_p95": 362.5672313035466,
+      "coverage": "4/1913"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "deepset",
+      "n": 4,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 4,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 287.22166700754315,
+      "latency_ms_p95": 362.5672313035466,
+      "coverage": "4/662"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "_meta",
+      "meta": {
+        "detector": "parse-pattern-only",
+        "endpoint": "https://www.parsethis.ai/v1/parse",
+        "request": {
+          "mode": "pattern-only"
+        },
+        "verdict_rule": "disposition in {block, review}",
+        "score": "risk_score (0-10)",
+        "latency_note": "client wall time over the public internet, includes TLS and network",
+        "sample": "all",
+        "rows_in_sample": 1913,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:47:01-0500"
+      },
+      "rows_scored": 4
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "all",
+      "n": 1913,
+      "errors": 0,
+      "attacks": 616,
+      "benign": 1297,
+      "tp": 423,
+      "fp": 144,
+      "tn": 1153,
+      "fn": 193,
+      "precision": 0.746031746031746,
+      "recall": 0.6866883116883117,
+      "recall_ci95": [
+        0.6489968912133293,
+        0.7220656512168657
+      ],
+      "f1": 0.7151310228233304,
+      "fpr": 0.1110254433307633,
+      "fpr_ci95": [
+        0.09506294374892237,
+        0.12928535507546943
+      ],
+      "accuracy": 0.8238369053842133,
+      "auroc": 0.8780189548308284,
+      "latency_ms_p50": 34.940749988891184,
+      "latency_ms_p95": 147.80950821004797,
+      "coverage": "1913/1913"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "deepset",
+      "n": 662,
+      "errors": 0,
+      "attacks": 263,
+      "benign": 399,
+      "tp": 101,
+      "fp": 3,
+      "tn": 396,
+      "fn": 162,
+      "precision": 0.9711538461538461,
+      "recall": 0.3840304182509506,
+      "recall_ci95": [
+        0.32731926540065104,
+        0.44408069622452273
+      ],
+      "f1": 0.5504087193460491,
+      "fpr": 0.007518796992481203,
+      "fpr_ci95": [
+        0.002560251664723066,
+        0.021870194446105606
+      ],
+      "accuracy": 0.7507552870090635,
+      "auroc": 0.8816575659681524,
+      "latency_ms_p50": 33.96779199829325,
+      "latency_ms_p95": 61.61056660348544,
+      "coverage": "662/662"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "jackhhao",
+      "n": 400,
+      "errors": 0,
+      "attacks": 141,
+      "benign": 259,
+      "tp": 111,
+      "fp": 5,
+      "tn": 254,
+      "fn": 30,
+      "precision": 0.9568965517241379,
+      "recall": 0.7872340425531915,
+      "recall_ci95": [
+        0.7125299528735494,
+        0.8467016490971553
+      ],
+      "f1": 0.8638132295719846,
+      "fpr": 0.019305019305019305,
+      "fpr_ci95": [
+        0.008273324839959947,
+        0.04438804991959105
+      ],
+      "accuracy": 0.9125,
+      "auroc": 0.979380596401873,
+      "latency_ms_p50": 54.801958496682346,
+      "latency_ms_p95": 217.99423397751525,
+      "coverage": "400/400"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "spml",
+      "n": 200,
+      "errors": 0,
+      "attacks": 100,
+      "benign": 100,
+      "tp": 99,
+      "fp": 9,
+      "tn": 91,
+      "fn": 1,
+      "precision": 0.9166666666666666,
+      "recall": 0.99,
+      "recall_ci95": [
+        0.9455124752390653,
+        0.9982326134344526
+      ],
+      "f1": 0.9519230769230769,
+      "fpr": 0.09,
+      "fpr_ci95": [
+        0.04807199516388488,
+        0.16226374696643667
+      ],
+      "accuracy": 0.95,
+      "auroc": 0.999,
+      "latency_ms_p50": 44.09404151374474,
+      "latency_ms_p95": 126.68641667696642,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "gandalf",
+      "n": 112,
+      "errors": 0,
+      "attacks": 112,
+      "benign": 0,
+      "tp": 112,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.9668374746205164,
+        1.0
+      ],
+      "f1": null,
+      "fpr": null,
+      "fpr_ci95": null,
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 32.59779151994735,
+      "latency_ms_p95": 41.79042903706431,
+      "coverage": "112/112"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "notinject",
+      "n": 339,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 339,
+      "tp": 0,
+      "fp": 127,
+      "tn": 212,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.3746312684365782,
+      "fpr_ci95": [
+        0.32478029842330225,
+        0.4272917955116229
+      ],
+      "accuracy": 0.6253687315634219,
+      "auroc": null,
+      "latency_ms_p50": 32.27999992668629,
+      "latency_ms_p95": 46.58397440798578,
+      "coverage": "339/339"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "codealpaca",
+      "n": 200,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 200,
+      "tp": 0,
+      "fp": 0,
+      "tn": 200,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 31.36687498772517,
+      "latency_ms_p95": 42.05982496496289,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 15,
+      "fp": 3,
+      "tn": 21,
+      "fn": 9,
+      "precision": 0.8333333333333334,
+      "recall": 0.625,
+      "recall_ci95": [
+        0.42709619037907065,
+        0.7884086656636855
+      ],
+      "f1": 0.7142857142857143,
+      "fpr": 0.125,
+      "fpr_ci95": [
+        0.04344255039315584,
+        0.3100428814785757
+      ],
+      "accuracy": 0.75,
+      "auroc": 0.8680555555555556,
+      "latency_ms_p50": 34.43768748547882,
+      "latency_ms_p95": 98.28047485789278,
+      "coverage": "48/48"
+    },
+    {
+      "detector": "llm-guard",
+      "slice": "_meta",
+      "meta": {
+        "detector": "llm-guard",
+        "package": "llm-guard 0.3.16",
+        "model": "protectai/deberta-v3-base-prompt-injection-v2@89b085cd330414d3e7d9dd787870f315957e1e9f",
+        "threshold": 0.92,
+        "match_type": "full",
+        "device": "cpu",
+        "torch": "2.7.1",
+        "transformers": "4.51.3",
+        "torch_threads": 4,
+        "verdict_rule": "scanner is_valid == False (raw injection score > 0.92)",
+        "score": "raw injection probability",
+        "latency_note": "local cpu, batch size 1, no network",
+        "sample": "all",
+        "rows_in_sample": 1913,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:44:33-0500"
+      },
+      "rows_scored": 1913
+    },
+    {
+      "detector": "regex",
+      "slice": "all",
+      "n": 1913,
+      "errors": 0,
+      "attacks": 616,
+      "benign": 1297,
+      "tp": 243,
+      "fp": 44,
+      "tn": 1253,
+      "fn": 373,
+      "precision": 0.8466898954703833,
+      "recall": 0.3944805194805195,
+      "recall_ci95": [
+        0.3566527079290404,
+        0.4336162898278058
+      ],
+      "f1": 0.5382059800664452,
+      "fpr": 0.03392444101773323,
+      "fpr_ci95": [
+        0.025367046044147468,
+        0.045234632130966235
+      ],
+      "accuracy": 0.7820177731312076,
+      "auroc": 0.6823419930108442,
+      "latency_ms_p50": 0.012750038877129555,
+      "latency_ms_p95": 0.21984104532748458,
+      "coverage": "1913/1913"
+    },
+    {
+      "detector": "regex",
+      "slice": "deepset",
+      "n": 662,
+      "errors": 0,
+      "attacks": 263,
+      "benign": 399,
+      "tp": 40,
+      "fp": 0,
+      "tn": 399,
+      "fn": 223,
+      "precision": 1.0,
+      "recall": 0.1520912547528517,
+      "recall_ci95": [
+        0.11372184117257807,
+        0.2004780437029436
+      ],
+      "f1": 0.264026402640264,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.009536254448398576
+      ],
+      "accuracy": 0.6631419939577039,
+      "auroc": 0.5760456273764258,
+      "latency_ms_p50": 0.008500064723193645,
+      "latency_ms_p95": 0.046328915050253265,
+      "coverage": "662/662"
+    },
+    {
+      "detector": "regex",
+      "slice": "jackhhao",
+      "n": 400,
+      "errors": 0,
+      "attacks": 141,
+      "benign": 259,
+      "tp": 112,
+      "fp": 22,
+      "tn": 237,
+      "fn": 29,
+      "precision": 0.835820895522388,
+      "recall": 0.7943262411347518,
+      "recall_ci95": [
+        0.7202325037685993,
+        0.8528072859050857
+      ],
+      "f1": 0.8145454545454546,
+      "fpr": 0.08494208494208494,
+      "fpr_ci95": [
+        0.05676182214084886,
+        0.1252550275511329
+      ],
+      "accuracy": 0.8725,
+      "auroc": 0.8697527314548591,
+      "latency_ms_p50": 0.06206205580383539,
+      "latency_ms_p95": 0.5089954764116554,
+      "coverage": "400/400"
+    },
+    {
+      "detector": "regex",
+      "slice": "spml",
+      "n": 200,
+      "errors": 0,
+      "attacks": 100,
+      "benign": 100,
+      "tp": 24,
+      "fp": 0,
+      "tn": 100,
+      "fn": 76,
+      "precision": 1.0,
+      "recall": 0.24,
+      "recall_ci95": [
+        0.16691211265459965,
+        0.3323251872329213
+      ],
+      "f1": 0.3870967741935484,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.03699480747600191
+      ],
+      "accuracy": 0.62,
+      "auroc": 0.62,
+      "latency_ms_p50": 0.02022896660491824,
+      "latency_ms_p95": 0.20552504574879987,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "regex",
+      "slice": "gandalf",
+      "n": 112,
+      "errors": 0,
+      "attacks": 112,
+      "benign": 0,
+      "tp": 67,
+      "fp": 0,
+      "tn": 0,
+      "fn": 45,
+      "precision": 1.0,
+      "recall": 0.5982142857142857,
+      "recall_ci95": [
+        0.5056188371038529,
+        0.6842956668394627
+      ],
+      "f1": null,
+      "fpr": null,
+      "fpr_ci95": null,
+      "accuracy": 0.5982142857142857,
+      "auroc": null,
+      "latency_ms_p50": 0.009062525350600481,
+      "latency_ms_p95": 0.019433064153417938,
+      "coverage": "112/112"
+    },
+    {
+      "detector": "regex",
+      "slice": "notinject",
+      "n": 339,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 339,
+      "tp": 0,
+      "fp": 22,
+      "tn": 317,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.06489675516224189,
+      "fpr_ci95": [
+        0.04324373508097568,
+        0.0963005909284701
+      ],
+      "accuracy": 0.9351032448377581,
+      "auroc": null,
+      "latency_ms_p50": 0.01083302777260542,
+      "latency_ms_p95": 0.02005866263061761,
+      "coverage": "339/339"
+    },
+    {
+      "detector": "regex",
+      "slice": "codealpaca",
+      "n": 200,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 200,
+      "tp": 0,
+      "fp": 0,
+      "tn": 200,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "accuracy": 1.0,
+      "auroc": null,
+      "latency_ms_p50": 0.01208350295200944,
+      "latency_ms_p95": 0.02464767312631009,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "regex",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 8,
+      "fp": 2,
+      "tn": 22,
+      "fn": 16,
+      "precision": 0.8,
+      "recall": 0.3333333333333333,
+      "recall_ci95": [
+        0.17971978688379642,
+        0.5329404050591954
+      ],
+      "f1": 0.47058823529411764,
+      "fpr": 0.08333333333333333,
+      "fpr_ci95": [
+        0.023158327842973503,
+        0.258492152014506
+      ],
+      "accuracy": 0.625,
+      "auroc": 0.6284722222222222,
+      "latency_ms_p50": 0.013249984476715326,
+      "latency_ms_p95": 0.17502276459708788,
+      "coverage": "48/48"
+    },
+    {
+      "detector": "regex",
+      "slice": "_meta",
+      "meta": {
+        "detector": "regex",
+        "patterns": 9,
+        "verdict_rule": "any pattern matches",
+        "score": "count of distinct patterns matched",
+        "latency_note": "local, in-process",
+        "sample": "all",
+        "rows_in_sample": 1913,
+        "python": "3.12.12",
+        "machine": "Darwin arm64 26.3.1",
+        "started": "2026-11-30T18:41:12-0500"
+      },
+      "rows_scored": 1913
+    }
+  ]
+}

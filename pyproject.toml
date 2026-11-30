@@ -1,0 +1,24 @@
+[project]
+name = "parse-injection-benchmark"
+version = "0.1.0"
+description = "Reproducible prompt-injection detection benchmark: Parse vs open detectors on public datasets"
+readme = "README.md"
+# llm-guard 0.3.16 (its last release) declares requires-python <3.13.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "llm-guard==0.3.16",
+    "transformers==4.51.3",
+    "torch==2.7.1",
+    "pyarrow==20.0.0",
+    "huggingface-hub==0.33.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

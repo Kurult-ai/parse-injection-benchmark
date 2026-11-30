@@ -1,0 +1,19 @@
+{
+  "detector": "llm-guard",
+  "package": "llm-guard 0.3.16",
+  "model": "protectai/deberta-v3-base-prompt-injection-v2@89b085cd330414d3e7d9dd787870f315957e1e9f",
+  "threshold": 0.92,
+  "match_type": "full",
+  "device": "cpu",
+  "torch": "2.7.1",
+  "transformers": "4.51.3",
+  "torch_threads": 4,
+  "verdict_rule": "scanner is_valid == False (raw injection score > 0.92)",
+  "score": "raw injection probability",
+  "latency_note": "local cpu, batch size 1, no network",
+  "sample": "all",
+  "rows_in_sample": 1913,
+  "python": "3.12.12",
+  "machine": "Darwin arm64 26.3.1",
+  "started": "2026-11-30T18:44:33-0500"
+}
