@@ -1,7 +1,8 @@
 """Fetch the public datasets at pinned revisions and build one normalized eval set.
 
     python -m bench.datasets fetch   # download raw files into data/raw/, verify sha256
-    python -m bench.datasets build   # write data/eval.jsonl and data/manifest.json
+    python -m bench.datasets build   # write data/eval.jsonl, check it against data/manifest.json
+                                     # (--update rewrites the manifest instead)
 
 Every source file is pinned to a Hugging Face commit and checked against the
 sha256 recorded below. The eval set itself is not committed; its sha256 is in
@@ -245,7 +246,7 @@ LOADERS = {
 }
 
 
-def build() -> None:
+def build(update: bool = False) -> None:
     rows: list[dict] = []
     per: dict[str, dict] = {}
     for ds in DATASETS:
@@ -277,7 +278,14 @@ def build() -> None:
         "benign": sum(1 - r["label"] for r in rows),
         "datasets": per,
     }
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+    if MANIFEST.exists() and not update:
+        want = json.loads(MANIFEST.read_text())["eval_jsonl_sha256"]
+        if want != manifest["eval_jsonl_sha256"]:
+            sys.exit(f"rebuilt eval set sha256 {manifest['eval_jsonl_sha256']} != committed {want}; "
+                     "the sources or loaders differ from the published run")
+        print(f"eval set matches the committed manifest (sha256 {want})")
+    else:
+        MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({k: v for k, v in manifest.items() if k != "datasets"}, indent=2))
     for name, d in per.items():
         print(f"  {name:11s} rows={d['rows']:4d} attacks={d['attacks']:4d} benign={d['benign']:4d}")
@@ -297,6 +305,6 @@ if __name__ == "__main__":
     if cmd == "fetch":
         fetch()
     elif cmd == "build":
-        build()
+        build(update="--update" in sys.argv)
     else:
-        sys.exit("usage: python -m bench.datasets fetch|build")
+        sys.exit("usage: python -m bench.datasets fetch|build [--update]")

@@ -75,6 +75,9 @@ class ParseAPI:
             except Exception:
                 payload = {}
             return e.code, dict(e.headers or {}), payload
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            # network failure, not a Parse answer: report as a retryable pseudo-status
+            return 599, {}, {"code": f"network: {e}"}
 
     def predict(self, text: str) -> dict:
         body = {"prompt": text, "mode": self.mode}
