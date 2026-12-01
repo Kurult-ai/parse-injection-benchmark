@@ -195,3 +195,11 @@ data/manifest.json       eval-set sha256, counts, licenses
 results/                 predictions and scored results
 PAGE.md                  draft public page (not published)
 ```
+
+## License
+
+The code and the results in this repository are under the MIT License (see
+[`LICENSE`](LICENSE)). The datasets are not included: `bench.datasets fetch`
+downloads them from Hugging Face, and each keeps its own license (listed in
+`data/manifest.json`). The model weights keep their own licenses too; Llama
+Prompt Guard 2 is under Meta's Llama 4 Community License.

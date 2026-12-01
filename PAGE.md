@@ -1,5 +1,4 @@
 ---
-status: DRAFT, not published. Numbers need Danny's review before this goes live.
 run_date: 2026-11-30 (Parse, LLM Guard, regex); 2026-12-01 (Parse pattern-only rerun, Llama Prompt Guard 2)
 parse_deployment: 16af41b
 ---
@@ -127,7 +126,7 @@ Guard 2's weights are gated: accept Meta's license on its Hugging Face page and
 run `hf auth login` first, or skip that step.
 
 ```bash
-git clone <repository URL>
+git clone https://github.com/Kurult-ai/parse-injection-benchmark.git
 cd parse-injection-benchmark
 uv sync
 uv run python -m bench.datasets fetch && uv run python -m bench.datasets build
