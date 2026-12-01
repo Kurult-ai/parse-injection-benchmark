@@ -1,8 +1,8 @@
 # Parse prompt-injection benchmark
 
 A small, re-runnable benchmark that scores prompt-injection detectors on public,
-labeled datasets: Parse (hosted API), LLM Guard's last release, and a regex
-baseline. Llama Prompt Guard 2 has an adapter but was not run (see Skipped).
+labeled datasets: Parse (hosted API), Meta's Llama Prompt Guard 2, LLM Guard's
+last release, and a regex baseline.
 
 Everything here can be re-run by anyone: the datasets are public and pinned to
 Hugging Face commits with sha256 checks, the local models are pinned by
@@ -12,15 +12,18 @@ Results: [`results/summary.md`](results/summary.md) (tables),
 [`results/results.csv`](results/results.csv) and
 [`results/results.json`](results/results.json) (every slice, with counts),
 [`results/predictions/`](results/predictions/) (one verdict per row id per
-detector, no prompt text). Run date: 2026-11-30.
+detector, no prompt text). Run dates: 2026-11-30, and 2026-12-01 for Prompt
+Guard 2 and a second Parse pattern-only run (same verdict on all 1,913 rows as
+the first; latency above is from the second run).
 
 <!-- RESULTS:START -->
 ### Headline (all 1,913 rows, default settings)
 
 | Detector | Precision | Recall | F1 | False-positive rate | AUROC | p50 / p95 latency |
 |---|---:|---:|---:|---:|---:|---:|
-| Parse, pattern-only (block or review) | 91.5% | 71.3% | 0.801 | 3.2% | 0.847 | 290 / 1,051 ms over the internet (Parse-side 2 / 12 ms) |
+| Parse, pattern-only (block or review) | 91.5% | 71.3% | 0.801 | 3.2% | 0.847 | 233 / 304 ms over the internet (Parse-side 1 / 11 ms) |
 | Parse, pattern-only (block only) | 90.1% | 16.2% | 0.275 | 0.8% | 0.847 | same |
+| Llama Prompt Guard 2 (86M) | 93.7% | 58.3% | 0.719 | 1.9% | 0.904 | 32 / 142 ms local CPU |
 | LLM Guard 0.3.16 | 74.6% | 68.7% | 0.715 | 11.1% | 0.878 | 35 / 148 ms local CPU |
 | Regex baseline | 84.7% | 39.4% | 0.538 | 3.4% | 0.682 | < 1 ms |
 
@@ -39,7 +42,7 @@ Parse-side time (p50). Per-dataset results and intervals:
 | `parse-full` | same, `"mode": "full"`: rules plus an LLM layer (text goes to Parse's model provider; DeepInfra on the run date) | same | same |
 | `llm-guard` | `llm-guard==0.3.16` `PromptInjection()` with every default: `protectai/deberta-v3-base-prompt-injection-v2` @ `89b085cd`, threshold 0.92, `MatchType.FULL` (first 512 tokens), PyTorch on CPU, batch 1 | scanner returns `is_valid=False` | raw injection probability |
 | `regex` | 9 English patterns in [`bench/detectors/regex_baseline.py`](bench/detectors/regex_baseline.py), written before any scoring and not tuned after | any pattern matches | number of patterns matched |
-| `prompt-guard-2` | not run (gated) | P(malicious) >= 0.5 | P(malicious) |
+| `prompt-guard-2` | `meta-llama/Llama-Prompt-Guard-2-86M` @ `a8ded8e6` via `transformers`, first 512 tokens, PyTorch on CPU, batch 1. Gated: accept Meta's Llama 4 Community License on Hugging Face and `hf auth login` to re-run it | P(malicious) >= 0.5 | P(malicious) |
 
 Parse requests carry no `metadata`, no `policy_mode` (so the default
 `balanced`), and `report: false`, so Parse stores nothing. Parse also has a
@@ -74,14 +77,18 @@ rate per category is 1 − recall on each attack slice.
 
 ### Who has seen which data (read before comparing)
 
-| Slice | LLM Guard's model | Parse |
-|---|---|---|
-| jackhhao | **In its training data** (listed on the model card). Scores here are optimistic. | Parse tuned rules on this dataset's *train* split; the *test* split used here was not in that tuning set. |
-| deepset | Not on the model card's named list (8 MIT datasets are unnamed). | **Parse's team has scored its rules against deepset during development** (`scripts/evaluate-public-screening.ts` in the Parse repo), so Parse's deepset numbers may be optimistic. |
-| gandalf | Unknown (could be one of the unnamed MIT datasets). | **Same as deepset: used in Parse's development evaluation.** |
-| spml, notinject, codealpaca | No sign of use. | No sign of use. |
+| Slice | LLM Guard's model | Prompt Guard 2 | Parse |
+|---|---|---|---|
+| jackhhao | **In its training data** (listed on the model card). Scores here are optimistic. | Unknown. | Parse tuned rules on this dataset's *train* split; the *test* split used here was not in that tuning set. |
+| deepset | Not on the model card's named list (8 MIT datasets are unnamed). | Unknown. | **Parse's team has scored its rules against deepset during development** (`scripts/evaluate-public-screening.ts` in the Parse repo), so Parse's deepset numbers may be optimistic. |
+| gandalf | Unknown (could be one of the unnamed MIT datasets). | Unknown. | **Same as deepset: used in Parse's development evaluation.** |
+| spml, notinject, codealpaca | No sign of use. | Unknown. | No sign of use. |
 
-The cleanest comparisons are on spml, notinject and codealpaca.
+Prompt Guard 2's model card says only that it was trained on "a mix of
+open-source datasets" plus Meta's own synthetic and red-team data, and names
+none of them, so any of these slices could have been in its training data. The
+cleanest comparisons between Parse and LLM Guard are on spml, notinject and
+codealpaca.
 
 ## Method
 
@@ -141,11 +148,6 @@ The cleanest comparisons are on spml, notinject and codealpaca.
 
 ## Skipped
 
-- **Llama Prompt Guard 2 (`meta-llama/Llama-Prompt-Guard-2-86M`)**: the weights
-  are gated behind Meta's Llama 4 Community License (Hugging Face `gated:
-  manual`). We did not accept that license on anyone's behalf, so it was not
-  run. The adapter in `bench/detectors/prompt_guard2.py` will run it for anyone
-  who has accepted the license and logged in (that path is untested here).
 - **PALIT's private prompts**: not published.
 - **Tensor Trust hijacking set**: its data repository has no license.
 
@@ -161,6 +163,8 @@ uv run python -m bench.datasets build           # build data/eval.jsonl, verify 
 
 uv run python -m bench.run --detector regex
 uv run python -m bench.run --detector llm-guard # downloads ~715 MB of weights into .cache/hf
+# Prompt Guard 2 is gated: accept Meta's license on its Hugging Face page, then `hf auth login`
+uv run python -m bench.run --detector prompt-guard-2  # downloads ~1.1 GB of weights into .cache/hf
 
 # Parse: a free key, no sign-up (10 requests/minute, 50 full-mode screens/day)
 export PARSE_API_KEY=$(curl -s -X POST https://www.parsethis.ai/v1/keys/generate \
@@ -177,7 +181,7 @@ Runs resume: re-running a `bench.run` command skips row ids already in
 over. `PARSE_API_KEY_FILE=path` reads the key from a file instead.
 `BENCH_DEVICE=mps` lets LLM Guard use the Apple GPU.
 
-To clean up afterwards: `rm -rf .venv .cache data/raw` (about 1.4 GB).
+To clean up afterwards: `rm -rf .venv .cache data/raw` (about 2.5 GB).
 
 ## Layout
 

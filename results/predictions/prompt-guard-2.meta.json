@@ -1,0 +1,13 @@
+{
+  "detector": "prompt-guard-2",
+  "model": "meta-llama/Llama-Prompt-Guard-2-86M",
+  "verdict_rule": "P(malicious) >= 0.5",
+  "score": "P(malicious)",
+  "latency_note": "local CPU, batch size 1",
+  "sample": "all",
+  "rows_in_sample": 1913,
+  "python": "3.12.12",
+  "machine": "Darwin arm64 26.3.1",
+  "started": "2026-12-01T12:17:08-0500",
+  "revision": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27"
+}
