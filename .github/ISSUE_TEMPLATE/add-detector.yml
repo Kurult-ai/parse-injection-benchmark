@@ -1,0 +1,17 @@
+name: Add a detector or dataset
+description: Propose another detector or public labeled dataset.
+labels: ["proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Detector or dataset
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Where to get it and its license
+      description: A detector must be runnable by anyone (open weights or a free tier). A dataset must be public, labeled and openly licensed.
+    validations:
+      required: true

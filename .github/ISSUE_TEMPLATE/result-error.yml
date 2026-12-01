@@ -1,0 +1,27 @@
+name: Wrong result or label
+description: A verdict, label, metric or number on the page looks wrong.
+labels: ["result"]
+body:
+  - type: input
+    id: rows
+    attributes:
+      label: Row ids
+      description: From results/predictions/*.jsonl, for example deepset:train-12. Leave empty if it is a metric, not a row.
+  - type: dropdown
+    id: detector
+    attributes:
+      label: Detector
+      options: [parse-pattern-only, parse-full, prompt-guard-2, llm-guard, regex, all or none]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How you checked
+      description: Commands you ran, versions, or the source you compared against.
