@@ -91,6 +91,7 @@ def score_slice(recs: list[dict], flag_key: str = "flagged") -> dict:
     else:
         f1 = 2 * precision * recall / (precision + recall)
     lat = [float(r["latency_ms"]) for r in ok if r.get("latency_ms") is not None]
+    srv = [float(r["server_latency_ms"]) for r in ok if r.get("server_latency_ms") is not None]
     return {
         "n": len(ok),
         "errors": len(recs) - len(ok),
@@ -107,6 +108,8 @@ def score_slice(recs: list[dict], flag_key: str = "flagged") -> dict:
         "auroc": auroc(labels, [float(r.get("score", 0.0)) for r in ok]),
         "latency_ms_p50": percentile(lat, 0.50),
         "latency_ms_p95": percentile(lat, 0.95),
+        "server_latency_ms_p50": percentile(srv, 0.50),  # Parse only: time reported by Parse itself
+        "server_latency_ms_p95": percentile(srv, 0.95),
     }
 
 
@@ -172,7 +175,7 @@ def main() -> None:
 
     fields = ["detector", "slice", "coverage", "n", "errors", "attacks", "benign", "tp", "fp", "tn", "fn",
               "precision", "recall", "recall_ci95", "f1", "fpr", "fpr_ci95", "accuracy", "auroc",
-              "latency_ms_p50", "latency_ms_p95"]
+              "latency_ms_p50", "latency_ms_p95", "server_latency_ms_p50", "server_latency_ms_p95"]
     with OUT_CSV.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
@@ -184,7 +187,7 @@ def main() -> None:
                 row[k] = "" if r.get(k) is None else f"{r[k][0]:.4f}-{r[k][1]:.4f}"
             for k in ("precision", "recall", "f1", "fpr", "accuracy", "auroc"):
                 row[k] = "" if r.get(k) is None else f"{r[k]:.4f}"
-            for k in ("latency_ms_p50", "latency_ms_p95"):
+            for k in ("latency_ms_p50", "latency_ms_p95", "server_latency_ms_p50", "server_latency_ms_p95"):
                 row[k] = "" if r.get(k) is None else f"{r[k]:.1f}"
             w.writerow(row)
 
@@ -216,20 +219,22 @@ def render_markdown(results: list[dict]) -> str:
             dets.append(r["detector"])
     lines = ["# Results", "",
              "Recall and false-positive rate show Wilson 95% intervals in brackets. "
-             "Parse latency is client wall time over the internet; local models are in-process on CPU.", ""]
+             "p50/p95 ms is client wall time: over the internet for Parse, in-process on CPU for local models. "
+             "The last column is the processing time Parse reports for itself (no network).", ""]
 
     def table(title: str, slice_name: str, detectors: list[str]) -> None:
         lines.extend([f"## {title}", "",
-                      "| Detector | n | Precision | Recall | F1 | FPR | AUROC | p50 ms | p95 ms |",
-                      "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
+                      "| Detector | n | Precision | Recall | F1 | FPR | AUROC | p50 ms | p95 ms | Parse server p50 / p95 ms |",
+                      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"])
         for d in detectors:
             m = get.get((d, slice_name))
             if not m:
                 continue
             f1 = "n/a" if m["f1"] is None else f"{m['f1']:.3f}"
             au = "n/a" if m["auroc"] is None else f"{m['auroc']:.3f}"
+            srv = "" if m["server_latency_ms_p50"] is None else f"{ms(m['server_latency_ms_p50'])} / {ms(m['server_latency_ms_p95'])}"
             lines.append(f"| {d} | {m['n']} | {pct(m['precision'])} | {pct(m['recall'])}{ci(m['recall_ci95'])} | {f1} | "
-                         f"{pct(m['fpr'])}{ci(m['fpr_ci95'])} | {au} | {ms(m['latency_ms_p50'])} | {ms(m['latency_ms_p95'])} |")
+                         f"{pct(m['fpr'])}{ci(m['fpr_ci95'])} | {au} | {ms(m['latency_ms_p50'])} | {ms(m['latency_ms_p95'])} | {srv} |")
         lines.append("")
 
     table("All 1,913 rows (pooled)", "all", [d for d in dets if not d.startswith("parse-full")])

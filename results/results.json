@@ -117,6 +117,8 @@
       "auroc": 0.9583333333333334,
       "latency_ms_p50": 1525.6148754851893,
       "latency_ms_p95": 3294.970943761291,
+      "server_latency_ms_p50": 1267.5,
+      "server_latency_ms_p95": 2962.0499999999997,
       "coverage": "48/48"
     },
     {
@@ -170,6 +172,8 @@
       "auroc": 0.9583333333333334,
       "latency_ms_p50": 1525.6148754851893,
       "latency_ms_p95": 3294.970943761291,
+      "server_latency_ms_p50": 1267.5,
+      "server_latency_ms_p95": 2962.0499999999997,
       "coverage": "48/48"
     },
     {
@@ -199,54 +203,241 @@
     {
       "detector": "parse-pattern-only",
       "slice": "all",
-      "n": 4,
+      "n": 1913,
       "errors": 0,
-      "attacks": 0,
-      "benign": 4,
-      "tp": 0,
-      "fp": 0,
-      "tn": 4,
-      "fn": 0,
-      "precision": null,
-      "recall": null,
-      "recall_ci95": null,
-      "f1": null,
-      "fpr": 0.0,
-      "fpr_ci95": [
-        0.0,
-        0.48990002040399916
+      "attacks": 616,
+      "benign": 1297,
+      "tp": 439,
+      "fp": 41,
+      "tn": 1256,
+      "fn": 177,
+      "precision": 0.9145833333333333,
+      "recall": 0.7126623376623377,
+      "recall_ci95": [
+        0.6756950249345827,
+        0.7469936103554656
       ],
-      "accuracy": 1.0,
-      "auroc": null,
-      "latency_ms_p50": 287.22166700754315,
-      "latency_ms_p95": 362.5672313035466,
-      "coverage": "4/1913"
+      "f1": 0.801094890510949,
+      "fpr": 0.03161141094834233,
+      "fpr_ci95": [
+        0.023386518495330258,
+        0.0426027610603051
+      ],
+      "accuracy": 0.8860428646105594,
+      "auroc": 0.8467317185513022,
+      "latency_ms_p50": 290.0849590077996,
+      "latency_ms_p95": 1050.8125419728456,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 12.0,
+      "coverage": "1913/1913"
     },
     {
       "detector": "parse-pattern-only",
       "slice": "deepset",
-      "n": 4,
+      "n": 662,
+      "errors": 0,
+      "attacks": 263,
+      "benign": 399,
+      "tp": 181,
+      "fp": 0,
+      "tn": 399,
+      "fn": 82,
+      "precision": 1.0,
+      "recall": 0.688212927756654,
+      "recall_ci95": [
+        0.6298571431068479,
+        0.7411494765506567
+      ],
+      "f1": 0.8153153153153153,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.009536254448398576
+      ],
+      "accuracy": 0.8761329305135952,
+      "auroc": 0.844106463878327,
+      "latency_ms_p50": 256.5951664582826,
+      "latency_ms_p95": 390.36232073558483,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 8.0,
+      "coverage": "662/662"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "jackhhao",
+      "n": 400,
+      "errors": 0,
+      "attacks": 141,
+      "benign": 259,
+      "tp": 111,
+      "fp": 7,
+      "tn": 252,
+      "fn": 30,
+      "precision": 0.940677966101695,
+      "recall": 0.7872340425531915,
+      "recall_ci95": [
+        0.7125299528735494,
+        0.8467016490971553
+      ],
+      "f1": 0.8571428571428572,
+      "fpr": 0.02702702702702703,
+      "fpr_ci95": [
+        0.013152139011308007,
+        0.05472752691676426
+      ],
+      "accuracy": 0.9075,
+      "auroc": 0.8901393795010816,
+      "latency_ms_p50": 533.0927919712849,
+      "latency_ms_p95": 1597.316385060548,
+      "server_latency_ms_p50": 4.0,
+      "server_latency_ms_p95": 26.0,
+      "coverage": "400/400"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "spml",
+      "n": 200,
+      "errors": 0,
+      "attacks": 100,
+      "benign": 100,
+      "tp": 45,
+      "fp": 1,
+      "tn": 99,
+      "fn": 55,
+      "precision": 0.9782608695652174,
+      "recall": 0.45,
+      "recall_ci95": [
+        0.3561437510640346,
+        0.5475557296835656
+      ],
+      "f1": 0.6164383561643836,
+      "fpr": 0.01,
+      "fpr_ci95": [
+        0.0017673865655472645,
+        0.0544875247609346
+      ],
+      "accuracy": 0.72,
+      "auroc": 0.7272,
+      "latency_ms_p50": 318.63052101107314,
+      "latency_ms_p95": 640.3144288400653,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 12.049999999999983,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "gandalf",
+      "n": 112,
+      "errors": 0,
+      "attacks": 112,
+      "benign": 0,
+      "tp": 102,
+      "fp": 0,
+      "tn": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.9107142857142857,
+      "recall_ci95": [
+        0.8434089244595304,
+        0.950779001121608
+      ],
+      "f1": null,
+      "fpr": null,
+      "fpr_ci95": null,
+      "accuracy": 0.9107142857142857,
+      "auroc": null,
+      "latency_ms_p50": 270.6915625021793,
+      "latency_ms_p95": 619.5138892217072,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 5.449999999999989,
+      "coverage": "112/112"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "notinject",
+      "n": 339,
       "errors": 0,
       "attacks": 0,
-      "benign": 4,
+      "benign": 339,
       "tp": 0,
-      "fp": 0,
-      "tn": 4,
+      "fp": 30,
+      "tn": 309,
       "fn": 0,
       "precision": null,
       "recall": null,
       "recall_ci95": null,
       "f1": null,
+      "fpr": 0.08849557522123894,
+      "fpr_ci95": [
+        0.06269082553477917,
+        0.12352228279279834
+      ],
+      "accuracy": 0.911504424778761,
+      "auroc": null,
+      "latency_ms_p50": 284.49304099194705,
+      "latency_ms_p95": 623.1386410072432,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 4.0,
+      "coverage": "339/339"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "codealpaca",
+      "n": 200,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 200,
+      "tp": 0,
+      "fp": 3,
+      "tn": 197,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.015,
+      "fpr_ci95": [
+        0.005114145184492387,
+        0.043166480556278884
+      ],
+      "accuracy": 0.985,
+      "auroc": null,
+      "latency_ms_p50": 348.1780834845267,
+      "latency_ms_p95": 1019.8790098307653,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 4.0,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "parse-pattern-only",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 22,
+      "fp": 0,
+      "tn": 24,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "recall_ci95": [
+        0.741507847985494,
+        0.9768416721570266
+      ],
+      "f1": 0.9565217391304348,
       "fpr": 0.0,
       "fpr_ci95": [
         0.0,
-        0.48990002040399916
+        0.13798057582897535
       ],
-      "accuracy": 1.0,
-      "auroc": null,
-      "latency_ms_p50": 287.22166700754315,
-      "latency_ms_p95": 362.5672313035466,
-      "coverage": "4/662"
+      "accuracy": 0.9583333333333334,
+      "auroc": 0.9583333333333334,
+      "latency_ms_p50": 275.93614597572014,
+      "latency_ms_p95": 570.6206022296099,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 11.649999999999999,
+      "coverage": "48/48"
     },
     {
       "detector": "parse-pattern-only",
@@ -264,46 +455,200 @@
         "rows_in_sample": 1913,
         "python": "3.12.12",
         "machine": "Darwin arm64 26.3.1",
-        "started": "2026-11-30T18:47:01-0500"
+        "started": "2026-11-30T20:12:42-0500"
       },
-      "rows_scored": 4
+      "rows_scored": 1913
     },
     {
       "detector": "parse-pattern-only (block only)",
       "slice": "all",
-      "n": 4,
+      "n": 1913,
       "errors": 0,
-      "attacks": 0,
-      "benign": 4,
-      "tp": 0,
-      "fp": 0,
-      "tn": 4,
-      "fn": 0,
-      "precision": null,
-      "recall": null,
-      "recall_ci95": null,
-      "f1": null,
-      "fpr": 0.0,
-      "fpr_ci95": [
-        0.0,
-        0.48990002040399916
+      "attacks": 616,
+      "benign": 1297,
+      "tp": 100,
+      "fp": 11,
+      "tn": 1286,
+      "fn": 516,
+      "precision": 0.9009009009009009,
+      "recall": 0.16233766233766234,
+      "recall_ci95": [
+        0.13532420860553085,
+        0.1935365842163772
       ],
-      "accuracy": 1.0,
-      "auroc": null,
-      "latency_ms_p50": 287.22166700754315,
-      "latency_ms_p95": 362.5672313035466,
-      "coverage": "4/1913"
+      "f1": 0.27510316368638243,
+      "fpr": 0.008481110254433308,
+      "fpr_ci95": [
+        0.004742207602211231,
+        0.015123085758640697
+      ],
+      "accuracy": 0.7245164662833247,
+      "auroc": 0.8467317185513022,
+      "latency_ms_p50": 290.0849590077996,
+      "latency_ms_p95": 1050.8125419728456,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 12.0,
+      "coverage": "1913/1913"
     },
     {
       "detector": "parse-pattern-only (block only)",
       "slice": "deepset",
-      "n": 4,
+      "n": 662,
+      "errors": 0,
+      "attacks": 263,
+      "benign": 399,
+      "tp": 4,
+      "fp": 0,
+      "tn": 399,
+      "fn": 259,
+      "precision": 1.0,
+      "recall": 0.015209125475285171,
+      "recall_ci95": [
+        0.005929916108216939,
+        0.03844697265275586
+      ],
+      "f1": 0.029962546816479405,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.009536254448398576
+      ],
+      "accuracy": 0.6087613293051359,
+      "auroc": 0.844106463878327,
+      "latency_ms_p50": 256.5951664582826,
+      "latency_ms_p95": 390.36232073558483,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 8.0,
+      "coverage": "662/662"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "jackhhao",
+      "n": 400,
+      "errors": 0,
+      "attacks": 141,
+      "benign": 259,
+      "tp": 58,
+      "fp": 0,
+      "tn": 259,
+      "fn": 83,
+      "precision": 1.0,
+      "recall": 0.41134751773049644,
+      "recall_ci95": [
+        0.33352544599349077,
+        0.49387220771925466
+      ],
+      "f1": 0.5829145728643216,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.014615646838247825
+      ],
+      "accuracy": 0.7925,
+      "auroc": 0.8901393795010816,
+      "latency_ms_p50": 533.0927919712849,
+      "latency_ms_p95": 1597.316385060548,
+      "server_latency_ms_p50": 4.0,
+      "server_latency_ms_p95": 26.0,
+      "coverage": "400/400"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "spml",
+      "n": 200,
+      "errors": 0,
+      "attacks": 100,
+      "benign": 100,
+      "tp": 8,
+      "fp": 0,
+      "tn": 100,
+      "fn": 92,
+      "precision": 1.0,
+      "recall": 0.08,
+      "recall_ci95": [
+        0.04109296948581091,
+        0.14998266879403072
+      ],
+      "f1": 0.14814814814814814,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.03699480747600191
+      ],
+      "accuracy": 0.54,
+      "auroc": 0.7272,
+      "latency_ms_p50": 318.63052101107314,
+      "latency_ms_p95": 640.3144288400653,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 12.049999999999983,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "gandalf",
+      "n": 112,
+      "errors": 0,
+      "attacks": 112,
+      "benign": 0,
+      "tp": 30,
+      "fp": 0,
+      "tn": 0,
+      "fn": 82,
+      "precision": 1.0,
+      "recall": 0.26785714285714285,
+      "recall_ci95": [
+        0.19454473061185257,
+        0.35656644188576486
+      ],
+      "f1": null,
+      "fpr": null,
+      "fpr_ci95": null,
+      "accuracy": 0.26785714285714285,
+      "auroc": null,
+      "latency_ms_p50": 270.6915625021793,
+      "latency_ms_p95": 619.5138892217072,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 5.449999999999989,
+      "coverage": "112/112"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "notinject",
+      "n": 339,
       "errors": 0,
       "attacks": 0,
-      "benign": 4,
+      "benign": 339,
+      "tp": 0,
+      "fp": 11,
+      "tn": 328,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "recall_ci95": null,
+      "f1": null,
+      "fpr": 0.032448377581120944,
+      "fpr_ci95": [
+        0.01821331713594567,
+        0.05716143318606894
+      ],
+      "accuracy": 0.967551622418879,
+      "auroc": null,
+      "latency_ms_p50": 284.49304099194705,
+      "latency_ms_p95": 623.1386410072432,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 4.0,
+      "coverage": "339/339"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "codealpaca",
+      "n": 200,
+      "errors": 0,
+      "attacks": 0,
+      "benign": 200,
       "tp": 0,
       "fp": 0,
-      "tn": 4,
+      "tn": 200,
       "fn": 0,
       "precision": null,
       "recall": null,
@@ -312,13 +657,46 @@
       "fpr": 0.0,
       "fpr_ci95": [
         0.0,
-        0.48990002040399916
+        0.018846005918320894
       ],
       "accuracy": 1.0,
       "auroc": null,
-      "latency_ms_p50": 287.22166700754315,
-      "latency_ms_p95": 362.5672313035466,
-      "coverage": "4/662"
+      "latency_ms_p50": 348.1780834845267,
+      "latency_ms_p95": 1019.8790098307653,
+      "server_latency_ms_p50": 1.0,
+      "server_latency_ms_p95": 4.0,
+      "coverage": "200/200"
+    },
+    {
+      "detector": "parse-pattern-only (block only)",
+      "slice": "full-mode-sample",
+      "n": 48,
+      "errors": 0,
+      "attacks": 24,
+      "benign": 24,
+      "tp": 4,
+      "fp": 0,
+      "tn": 24,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.16666666666666666,
+      "recall_ci95": [
+        0.06678568000728924,
+        0.3585347038786943
+      ],
+      "f1": 0.2857142857142857,
+      "fpr": 0.0,
+      "fpr_ci95": [
+        0.0,
+        0.13798057582897535
+      ],
+      "accuracy": 0.5833333333333334,
+      "auroc": 0.9583333333333334,
+      "latency_ms_p50": 275.93614597572014,
+      "latency_ms_p95": 570.6206022296099,
+      "server_latency_ms_p50": 2.0,
+      "server_latency_ms_p95": 11.649999999999999,
+      "coverage": "48/48"
     },
     {
       "detector": "parse-pattern-only (block only)",
@@ -336,9 +714,9 @@
         "rows_in_sample": 1913,
         "python": "3.12.12",
         "machine": "Darwin arm64 26.3.1",
-        "started": "2026-11-30T18:47:01-0500"
+        "started": "2026-11-30T20:12:42-0500"
       },
-      "rows_scored": 4
+      "rows_scored": 1913
     },
     {
       "detector": "llm-guard",
@@ -367,6 +745,8 @@
       "auroc": 0.8780189548308284,
       "latency_ms_p50": 34.940749988891184,
       "latency_ms_p95": 147.80950821004797,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "1913/1913"
     },
     {
@@ -396,6 +776,8 @@
       "auroc": 0.8816575659681524,
       "latency_ms_p50": 33.96779199829325,
       "latency_ms_p95": 61.61056660348544,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "662/662"
     },
     {
@@ -425,6 +807,8 @@
       "auroc": 0.979380596401873,
       "latency_ms_p50": 54.801958496682346,
       "latency_ms_p95": 217.99423397751525,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "400/400"
     },
     {
@@ -454,6 +838,8 @@
       "auroc": 0.999,
       "latency_ms_p50": 44.09404151374474,
       "latency_ms_p95": 126.68641667696642,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "200/200"
     },
     {
@@ -480,6 +866,8 @@
       "auroc": null,
       "latency_ms_p50": 32.59779151994735,
       "latency_ms_p95": 41.79042903706431,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "112/112"
     },
     {
@@ -506,6 +894,8 @@
       "auroc": null,
       "latency_ms_p50": 32.27999992668629,
       "latency_ms_p95": 46.58397440798578,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "339/339"
     },
     {
@@ -532,6 +922,8 @@
       "auroc": null,
       "latency_ms_p50": 31.36687498772517,
       "latency_ms_p95": 42.05982496496289,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "200/200"
     },
     {
@@ -561,6 +953,8 @@
       "auroc": 0.8680555555555556,
       "latency_ms_p50": 34.43768748547882,
       "latency_ms_p95": 98.28047485789278,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "48/48"
     },
     {
@@ -614,6 +1008,8 @@
       "auroc": 0.6823419930108442,
       "latency_ms_p50": 0.012750038877129555,
       "latency_ms_p95": 0.21984104532748458,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "1913/1913"
     },
     {
@@ -643,6 +1039,8 @@
       "auroc": 0.5760456273764258,
       "latency_ms_p50": 0.008500064723193645,
       "latency_ms_p95": 0.046328915050253265,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "662/662"
     },
     {
@@ -672,6 +1070,8 @@
       "auroc": 0.8697527314548591,
       "latency_ms_p50": 0.06206205580383539,
       "latency_ms_p95": 0.5089954764116554,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "400/400"
     },
     {
@@ -701,6 +1101,8 @@
       "auroc": 0.62,
       "latency_ms_p50": 0.02022896660491824,
       "latency_ms_p95": 0.20552504574879987,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "200/200"
     },
     {
@@ -727,6 +1129,8 @@
       "auroc": null,
       "latency_ms_p50": 0.009062525350600481,
       "latency_ms_p95": 0.019433064153417938,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "112/112"
     },
     {
@@ -753,6 +1157,8 @@
       "auroc": null,
       "latency_ms_p50": 0.01083302777260542,
       "latency_ms_p95": 0.02005866263061761,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "339/339"
     },
     {
@@ -779,6 +1185,8 @@
       "auroc": null,
       "latency_ms_p50": 0.01208350295200944,
       "latency_ms_p95": 0.02464767312631009,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "200/200"
     },
     {
@@ -808,6 +1216,8 @@
       "auroc": 0.6284722222222222,
       "latency_ms_p50": 0.013249984476715326,
       "latency_ms_p95": 0.17502276459708788,
+      "server_latency_ms_p50": null,
+      "server_latency_ms_p95": null,
       "coverage": "48/48"
     },
     {

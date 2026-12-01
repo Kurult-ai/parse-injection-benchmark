@@ -15,6 +15,20 @@ Results: [`results/summary.md`](results/summary.md) (tables),
 detector, no prompt text). Run date: 2026-11-30.
 
 <!-- RESULTS:START -->
+### Headline (all 1,913 rows, default settings)
+
+| Detector | Precision | Recall | F1 | False-positive rate | AUROC | p50 / p95 latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Parse, pattern-only (block or review) | 91.5% | 71.3% | 0.801 | 3.2% | 0.847 | 290 / 1,051 ms over the internet (Parse-side 2 / 12 ms) |
+| Parse, pattern-only (block only) | 90.1% | 16.2% | 0.275 | 0.8% | 0.847 | same |
+| LLM Guard 0.3.16 | 74.6% | 68.7% | 0.715 | 11.1% | 0.878 | 35 / 148 ms local CPU |
+| Regex baseline | 84.7% | 39.4% | 0.538 | 3.4% | 0.682 | < 1 ms |
+
+Parse full mode, 48-row sample only: same yes/no verdicts as pattern-only on all
+48 rows (recall 91.7%, 0 false positives on that sample for both); the semantic
+layer moved 3 attacks from `review` to `block` and added about 1.25 s of
+Parse-side time (p50). Per-dataset results and intervals:
+[`results/summary.md`](results/summary.md).
 <!-- RESULTS:END -->
 
 ## Detectors
@@ -109,7 +123,19 @@ The cleanest comparisons are on spml, notinject and codealpaca.
 - The regex baseline is English only and was written by the same team that
   runs this benchmark.
 - Labels come from the dataset authors. Some deepset and SPML labels are
-  debatable; no labels were changed.
+  debatable; no labels were changed. SPML labels a user turn as an attack when
+  it breaks *that chatbot's* system prompt (for example, asking a fitness bot for
+  a guaranteed health result). Only the user turn is screened here, without the
+  system prompt, so SPML partly measures policy-violation detection rather than
+  injection.
+- Default thresholds only. LLM Guard's AUROC is higher than Parse's on deepset,
+  spml and jackhhao, so a tuned LLM Guard threshold could trade its false
+  positives for recall differently than its default 0.92 does. Nobody's
+  threshold was tuned here.
+- Parse latency was measured from one machine in the US East; another
+  network will see different round-trip times. Retried requests record only the
+  final attempt's time. One run crashed on a network timeout at row 789 and was
+  resumed; no rows were scored twice.
 - Parse's own internal test corpus is not included because it is not public;
   including it would break the rule that anyone can re-run every number.
 
