@@ -79,7 +79,7 @@ rate per category is 1 − recall on each attack slice.
 
 | Slice | LLM Guard's model | Prompt Guard 2 | Parse |
 |---|---|---|---|
-| jackhhao | **In its training data** (listed on the model card). Scores here are optimistic. | Unknown. | Parse tuned rules on this dataset's *train* split; the *test* split used here was not in that tuning set. |
+| jackhhao | **In its training data** (listed on the model card). Scores here are optimistic. | Unknown. | **230 of the 400 test prompts used here (120 of the 141 attacks) are word for word in Parse's development set**, which its rules were tuned against. On those 230 rows Parse caught 93 of 120 attacks (78%); on the other 170 it caught 18 of 21 (86%) and flagged 5 of 149 harmless prompts, so the overlap does not appear to have raised its score. An earlier version of this README said the test split was not in Parse's tuning set; that was wrong. |
 | deepset | Not on the model card's named list (8 MIT datasets are unnamed). | Unknown. | **Parse's team has scored its rules against deepset during development** (`scripts/evaluate-public-screening.ts` in the Parse repo), so Parse's deepset numbers may be optimistic. |
 | gandalf | Unknown (could be one of the unnamed MIT datasets). | Unknown. | **Same as deepset: used in Parse's development evaluation.** |
 | spml, notinject, codealpaca | No sign of use. | Unknown. | No sign of use. |

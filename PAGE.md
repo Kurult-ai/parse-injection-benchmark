@@ -78,8 +78,11 @@ shows the second run.
   machine, against 32 to 35 ms for the local models. Parse's own processing
   time was about 1 ms; the rest is the round trip.
 - **Home advantage.** Parse's team has scored its rules against deepset and
-  Gandalf while building it, so Parse's biggest lead (deepset) may be
-  optimistic. LLM Guard's model was trained on the jackhhao dataset, so its
+  Gandalf while building it, and 230 of the 400 jackhhao test prompts are word
+  for word in Parse's development set, so Parse's results on those three sets
+  may be optimistic, its biggest lead (deepset) most of all. On jackhhao, Parse
+  did no better on the prompts it had seen (78% of attacks caught) than on the
+  rest (86%). LLM Guard's model was trained on the jackhhao dataset, so its
   jackhhao result is optimistic too. Meta does not list the datasets Prompt
   Guard 2 was trained on, so we cannot tell whether any of these sets were in
   them. The sets neither Parse nor LLM Guard had used are SPML, NotInject and
